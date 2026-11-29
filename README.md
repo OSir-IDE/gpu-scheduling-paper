@@ -1,4 +1,4 @@
-# Can GPU scheduling software defer AI-chip purchases? — Group 7
+# Can LLM inference optimization defer AI-chip purchases? — Group 7
 
 Trace-driven simulation and planning models behind the Group 7 paper for *International Operations and Global
 Supply Chain*. The research question (as approved): *To what extent can software-based improvements in LLM inference
