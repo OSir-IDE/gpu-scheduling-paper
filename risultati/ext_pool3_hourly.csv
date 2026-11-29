@@ -1,0 +1,5 @@
+variant,dt_min,dedicated_gpus,per_model,pooled_gpus,saving
+8gpu,60,104,"[40, 32, 32]",96,0.077
+8gpu,15,120,"[48, 40, 32]",104,0.133
+sized,60,60,"[40, 8, 12]",56,0.067
+sized,15,68,"[48, 8, 12]",68,0.0

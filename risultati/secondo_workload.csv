@@ -1,0 +1,7 @@
+workload,policy,richieste,GPU_min,N,capacita
+"Qwen3-32B, settembre (rg4500)",fcfs,245282,272,34,1.007
+"Qwen3-32B, settembre (rg4500)",spf,245282,272,34,0.996
+"Qwen3-32B, settembre (rg4500)",sjf_oracle,245282,272,34,0.996
+"Gemma-3-12B, giugno (rg3000)",fcfs,369487,72,9,1.08
+"Gemma-3-12B, giugno (rg3000)",spf,369487,72,9,1.08
+"Gemma-3-12B, giugno (rg3000)",sjf_oracle,369487,72,9,1.08

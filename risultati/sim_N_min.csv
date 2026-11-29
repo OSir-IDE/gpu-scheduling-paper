@@ -1,0 +1,14 @@
+scale,policy,N_min,GPU
+1.0,Statico (FIFO),,
+1.0,Continuous FCFS,5.0,40.0
+1.0,Workload-aware SPF,5.0,40.0
+1.0,SPF oracle,5.0,40.0
+1.25,Continuous FCFS,6.0,48.0
+1.25,Workload-aware SPF,6.0,48.0
+1.25,SPF oracle,6.0,48.0
+1.5,Continuous FCFS,7.0,56.0
+1.5,Workload-aware SPF,7.0,56.0
+1.5,SPF oracle,7.0,56.0
+2.0,Continuous FCFS,9.0,72.0
+2.0,Workload-aware SPF,9.0,72.0
+2.0,SPF oracle,9.0,72.0

@@ -1,0 +1,13 @@
+assumption,value,deferral_min,deferral_max
+b (capacity curve),0.75,1.9,4.1
+b (capacity curve),0.849,1.8,4.0
+b (capacity curve),1.0,1.7,3.7
+sigma (demand noise),0.05,1.9,3.7
+sigma (demand noise),0.1,1.8,4.0
+sigma (demand noise),0.2,1.8,4.3
+safety margin,0.0,1.8,4.0
+safety margin,0.1,1.8,4.0
+safety margin,0.2,1.8,4.0
+alpha (Holt),0.3,1.9,3.8
+alpha (Holt),0.5,1.8,4.0
+alpha (Holt),0.7,1.8,4.1

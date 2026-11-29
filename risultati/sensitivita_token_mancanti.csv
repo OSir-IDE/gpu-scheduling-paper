@@ -1,0 +1,7 @@
+scenario,policy,richieste,GPU_min,slo
+A: escluse (base),fcfs,85651,40,97.14
+A: escluse (base),spf,85651,40,97.08
+"B: incluse come richieste minime (433 in, 1 out)",fcfs,136329,72,97.87
+"B: incluse come richieste minime (433 in, 1 out)",spf,136329,64,96.91
+C: incluse con token campionati (limite superiore),fcfs,136329,>112,
+C: incluse con token campionati (limite superiore),spf,136329,>112,

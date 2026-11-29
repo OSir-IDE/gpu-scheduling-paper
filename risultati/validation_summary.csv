@@ -1,0 +1,14 @@
+test,group,standard,forecast,clairvoyant,fixed_gpus,fixed_gpu_hours
+"Reference: Qwen2.5-72B day, Qwen timings",earlier,22.2,26.8,51.5,,
+"DeepSeek-R1, April",earlier,-63.2,-48.7,8.3,,
+"Qwen3-32B, September",earlier,17.3,18.9,25.5,,
+GPU timings pessimistic,validation,5.3,-0.4,40.3,64.0,1535.9
+GPU timings optimistic,validation,18.5,11.6,60.1,40.0,960.0
+Second engine: Llama-2-70B,validation,11.7,24.3,51.2,40.0,960.0
+Incl. requests without token counts,validation,,,82.1,272.0,6527.8
+4-GPU replicas,validation,-22.3,,47.1,44.0,1056.0
+BurstGPT busy day,validation,15.0,32.3,16.6,24.0,576.0
+BurstGPT middle day,validation,-2.5,5.7,13.3,12.0,288.0
+BurstGPT quiet day,validation,8.6,2.5,6.7,8.0,192.0
+"DeepSeek-R1, June",validation,11.2,17.4,23.6,32.0,768.0
+"DeepSeek-R1, September",validation,-30.4,-12.5,-4.8,24.0,576.0

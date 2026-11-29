@@ -1,0 +1,61 @@
+day,target,scaler,gpu_hours
+Qwen2.5-72B (ref.),0.9,fixed,768.0
+Qwen2.5-72B (ref.),0.9,reactive,625.7
+Qwen2.5-72B (ref.),0.9,token_aware,514.0
+Qwen2.5-72B (ref.),0.9,forecast,533.0
+Qwen2.5-72B (ref.),0.9,oracle,364.2
+Qwen2.5-72B (ref.),0.95,fixed,960.0
+Qwen2.5-72B (ref.),0.95,reactive,747.0
+Qwen2.5-72B (ref.),0.95,token_aware,758.4
+Qwen2.5-72B (ref.),0.95,forecast,702.2
+Qwen2.5-72B (ref.),0.95,oracle,465.4
+Qwen2.5-72B (ref.),0.99,fixed,1727.9
+Qwen2.5-72B (ref.),0.99,reactive,
+Qwen2.5-72B (ref.),0.99,token_aware,
+Qwen2.5-72B (ref.),0.99,forecast,
+Qwen2.5-72B (ref.),0.99,oracle,1078.1
+DeepSeek-R1,0.9,fixed,768.0
+DeepSeek-R1,0.9,reactive,868.9
+DeepSeek-R1,0.9,token_aware,828.6
+DeepSeek-R1,0.9,forecast,799.1
+DeepSeek-R1,0.9,oracle,624.1
+DeepSeek-R1,0.95,fixed,768.0
+DeepSeek-R1,0.95,reactive,1253.1
+DeepSeek-R1,0.95,token_aware,1300.8
+DeepSeek-R1,0.95,forecast,1142.0
+DeepSeek-R1,0.95,oracle,703.9
+DeepSeek-R1,0.99,fixed,1920.0
+DeepSeek-R1,0.99,reactive,
+DeepSeek-R1,0.99,token_aware,
+DeepSeek-R1,0.99,forecast,
+DeepSeek-R1,0.99,oracle,
+Qwen3-32B,0.9,fixed,576.0
+Qwen3-32B,0.9,reactive,564.4
+Qwen3-32B,0.9,token_aware,566.0
+Qwen3-32B,0.9,forecast,554.1
+Qwen3-32B,0.9,oracle,506.9
+Qwen3-32B,0.95,fixed,768.0
+Qwen3-32B,0.95,reactive,635.0
+Qwen3-32B,0.95,token_aware,649.4
+Qwen3-32B,0.95,forecast,622.6
+Qwen3-32B,0.95,oracle,572.4
+Qwen3-32B,0.99,fixed,768.0
+Qwen3-32B,0.99,reactive,716.5
+Qwen3-32B,0.99,token_aware,1735.0
+Qwen3-32B,0.99,forecast,
+Qwen3-32B,0.99,oracle,654.8
+Gemma-3-12B,0.9,fixed,768.0
+Gemma-3-12B,0.9,reactive,803.3
+Gemma-3-12B,0.9,token_aware,765.6
+Gemma-3-12B,0.9,forecast,
+Gemma-3-12B,0.9,oracle,766.8
+Gemma-3-12B,0.95,fixed,768.0
+Gemma-3-12B,0.95,reactive,866.3
+Gemma-3-12B,0.95,token_aware,765.6
+Gemma-3-12B,0.95,forecast,
+Gemma-3-12B,0.95,oracle,766.8
+Gemma-3-12B,0.99,fixed,960.0
+Gemma-3-12B,0.99,reactive,1082.8
+Gemma-3-12B,0.99,token_aware,1354.4
+Gemma-3-12B,0.99,forecast,
+Gemma-3-12B,0.99,oracle,1054.5

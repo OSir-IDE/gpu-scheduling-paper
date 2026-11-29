@@ -1,0 +1,9 @@
+scenario,gpus,Qwen2.5-72B worst hour,DeepSeek-R1 worst hour,Qwen3-32B worst hour
+original,72,0.948,0.954,0.971
+original,80,0.97,0.97,0.986
+original,88,0.979,0.978,0.989
+original,96,0.984,0.983,0.994
+peaks aligned (worst case),72,0.886,0.906,0.931
+peaks aligned (worst case),80,0.939,0.95,0.968
+peaks aligned (worst case),88,0.964,0.971,0.983
+peaks aligned (worst case),96,0.977,0.98,0.99

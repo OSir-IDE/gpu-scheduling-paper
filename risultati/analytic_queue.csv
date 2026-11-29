@@ -1,0 +1,15 @@
+case,gpus_per_replica,simulator_gpus,analytic_gpus,diff_replicas
+Window rg1500 (reference),8,40,32,-1
+Window rg1490,8,32,24,-1
+Window rg1501,8,40,32,-1
+Window rg1505,8,24,16,-1
+Day Qwen2.5-72B,8,40,40,0
+Day DeepSeek-R1 April,8,32,24,-1
+Day Gemma-3-12B,8,32,24,-1
+Day Qwen3-32B,8,32,24,-1
+Day DeepSeek-R1 June,8,32,24,-1
+Day DeepSeek-R1 September,8,24,24,0
+BurstGPT busy day,4,24,12,-3
+BurstGPT middle day,4,12,8,-1
+BurstGPT quiet day,4,8,8,0
+"Day Qwen2.5-72B, 4-GPU replicas",4,44,36,-2

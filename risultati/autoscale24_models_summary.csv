@@ -1,0 +1,25 @@
+day,tag,cold_s,scaler,peak_to_trough,static_gpus,static_gpu_hours,gpu_hours,saving_pct
+"Qwen2.5-72B (Apr, reference)",qwen25_72b,60.0,reactive,31.0,40,960.0,747.0,22.2
+"Qwen2.5-72B (Apr, reference)",qwen25_72b,60.0,token_aware,31.0,40,960.0,758.4,21.0
+"Qwen2.5-72B (Apr, reference)",qwen25_72b,60.0,oracle,31.0,40,960.0,465.4,51.5
+"Qwen2.5-72B (Apr, reference)",qwen25_72b,180.0,reactive,31.0,40,960.0,,
+"Qwen2.5-72B (Apr, reference)",qwen25_72b,180.0,token_aware,31.0,40,960.0,,
+"Qwen2.5-72B (Apr, reference)",qwen25_72b,180.0,oracle,31.0,40,960.0,488.8,49.1
+DeepSeek-R1 (Apr),deepseek_r1,60.0,reactive,1.9,32,768.0,1253.1,-63.2
+DeepSeek-R1 (Apr),deepseek_r1,60.0,token_aware,1.9,32,768.0,1300.8,-69.4
+DeepSeek-R1 (Apr),deepseek_r1,60.0,oracle,1.9,32,768.0,703.9,8.3
+DeepSeek-R1 (Apr),deepseek_r1,180.0,reactive,1.9,32,768.0,,
+DeepSeek-R1 (Apr),deepseek_r1,180.0,token_aware,1.9,32,768.0,,
+DeepSeek-R1 (Apr),deepseek_r1,180.0,oracle,1.9,32,768.0,719.5,6.3
+Qwen3-32B (Sep),qwen3_32b,60.0,reactive,1.7,32,768.0,635.0,17.3
+Qwen3-32B (Sep),qwen3_32b,60.0,token_aware,1.7,32,768.0,649.4,15.4
+Qwen3-32B (Sep),qwen3_32b,60.0,oracle,1.7,32,768.0,572.4,25.5
+Qwen3-32B (Sep),qwen3_32b,180.0,reactive,1.7,32,768.0,729.2,5.0
+Qwen3-32B (Sep),qwen3_32b,180.0,token_aware,1.7,32,768.0,1735.6,-126.0
+Qwen3-32B (Sep),qwen3_32b,180.0,oracle,1.7,32,768.0,581.0,24.3
+Gemma-3-12B (Jun),gemma3_12b,60.0,reactive,1.2,32,768.0,866.3,-12.8
+Gemma-3-12B (Jun),gemma3_12b,60.0,token_aware,1.2,32,768.0,765.6,0.3
+Gemma-3-12B (Jun),gemma3_12b,60.0,oracle,1.2,32,768.0,766.8,0.2
+Gemma-3-12B (Jun),gemma3_12b,180.0,reactive,1.2,32,768.0,888.6,-15.7
+Gemma-3-12B (Jun),gemma3_12b,180.0,token_aware,1.2,32,768.0,852.3,-11.0
+Gemma-3-12B (Jun),gemma3_12b,180.0,oracle,1.2,32,768.0,767.2,0.1

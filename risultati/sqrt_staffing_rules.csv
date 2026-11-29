@@ -1,0 +1,2 @@
+rule,block_s,beta,train_mae,test_mae_replicas,test_within_1,test_saving_corr,test_median_saving_sim,test_median_saving_rule
+square root (Poisson),900,2.3,0.58,3.61,13/18,0.29,0.464,0.66

@@ -1,0 +1,18 @@
+result,cases,statistic,value,ci_low,ci_high
+"V.1 GPU-hour saving, standard autoscaler (%)",12,median,9.9,-12.4,16.1
+"V.1 GPU-hour saving, standard autoscaler - share of cases with a saving (%)",12,share,66.7,41.7,91.7
+"O.2 GPU-hour saving, forecast autoscaler (%)",11,median,11.6,-0.4,24.3
+"O.2 GPU-hour saving, forecast autoscaler - share of cases with a saving (%)",11,share,72.7,45.5,100.0
+"V.2 GPU-hour saving, clairvoyant upper bound (%)",12,median,24.6,10.8,49.2
+"V.2 GPU-hour saving, clairvoyant upper bound - share of cases with a saving (%)",12,share,91.7,75.0,100.0
+"M.1 normal prompts: pooling saving on GPUs to own, 3 models (%)",6,median,7.1,-21.7,19.6
+"M.1 normal prompts: pooling saving on GPUs to own, 5 models (%)",6,median,16.2,-12.5,30.0
+"M.1 normal prompts: pooling saving on GPUs to own, 10 models (%)",6,median,36.7,25.4,46.5
+"M.1 normal prompts: pooling saving on GPUs to own, 20 models (%)",6,median,56.0,20.2,65.3
+"M.1 normal prompts: pooling saving on GPUs to own, 30 models (%)",6,median,64.0,24.7,67.3
+"M.2 incl. long prompts: pooling saving on GPUs to own, 3 models (%)",6,median,-5.2,-11.0,1.8
+"M.2 incl. long prompts: pooling saving on GPUs to own, 5 models (%)",6,median,-19.3,-73.2,-9.5
+"M.2 incl. long prompts: pooling saving on GPUs to own, 10 models (%)",6,median,-4.2,-35.2,5.2
+"M.2 incl. long prompts: pooling saving on GPUs to own, 20 models (%)",6,median,4.2,-30.9,12.0
+"M.2 incl. long prompts: pooling saving on GPUs to own, 30 models (%)",6,median,7.9,-21.5,25.5
+Q.1 simulator above the queueing formula (% of simulated GPUs),14,median,25.0,18.2,25.0

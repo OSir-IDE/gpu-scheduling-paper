@@ -1,0 +1,33 @@
+day,cold_s,scaler,gpu_hours,saving_pct
+Qwen2.5-72B (ref.),60.0,reactive,747.0,22.2
+Qwen2.5-72B (ref.),60.0,token_aware,758.4,21.0
+Qwen2.5-72B (ref.),60.0,forecast,702.2,26.8
+Qwen2.5-72B (ref.),60.0,oracle,465.4,51.5
+Qwen2.5-72B (ref.),180.0,reactive,,
+Qwen2.5-72B (ref.),180.0,token_aware,,
+Qwen2.5-72B (ref.),180.0,forecast,,
+Qwen2.5-72B (ref.),180.0,oracle,488.8,49.1
+DeepSeek-R1,60.0,reactive,1253.1,-63.2
+DeepSeek-R1,60.0,token_aware,1300.8,-69.4
+DeepSeek-R1,60.0,forecast,1142.0,-48.7
+DeepSeek-R1,60.0,oracle,703.9,8.3
+DeepSeek-R1,180.0,reactive,,
+DeepSeek-R1,180.0,token_aware,,
+DeepSeek-R1,180.0,forecast,,
+DeepSeek-R1,180.0,oracle,719.5,6.3
+Qwen3-32B,60.0,reactive,635.0,17.3
+Qwen3-32B,60.0,token_aware,649.4,15.4
+Qwen3-32B,60.0,forecast,622.6,18.9
+Qwen3-32B,60.0,oracle,572.4,25.5
+Qwen3-32B,180.0,reactive,729.2,5.0
+Qwen3-32B,180.0,token_aware,1735.6,-126.0
+Qwen3-32B,180.0,forecast,,
+Qwen3-32B,180.0,oracle,581.0,24.3
+Gemma-3-12B,60.0,reactive,866.3,-12.8
+Gemma-3-12B,60.0,token_aware,765.6,0.3
+Gemma-3-12B,60.0,forecast,,
+Gemma-3-12B,60.0,oracle,766.8,0.2
+Gemma-3-12B,180.0,reactive,888.6,-15.7
+Gemma-3-12B,180.0,token_aware,852.3,-11.0
+Gemma-3-12B,180.0,forecast,,
+Gemma-3-12B,180.0,oracle,767.2,0.1

@@ -1,0 +1,13 @@
+routing,GPU,policy,slo,ttft_p95
+originale,24,fcfs,76.551,6.998
+originale,24,spf,76.436,6.885
+originale,32,fcfs,92.023,1.21
+originale,32,spf,91.999,0.996
+originale,40,fcfs,97.128,0.911
+originale,40,spf,97.148,0.827
+corretto,24,fcfs,76.645,6.261
+corretto,24,spf,76.562,6.721
+corretto,32,fcfs,92.171,1.196
+corretto,32,spf,92.137,1.001
+corretto,40,fcfs,97.138,0.92
+corretto,40,spf,97.081,0.826

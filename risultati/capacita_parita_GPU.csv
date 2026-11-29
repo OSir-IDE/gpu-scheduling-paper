@@ -1,0 +1,7 @@
+case,fcfs,sjf_oracle,spf,guadagno SPF vs FCFS %,guadagno oracle vs FCFS %
+"TP4 x10 (40 GPU), SLO base",1.038,1.038,1.038,0.0,0.0
+"TP8 x5 (40 GPU), SLO base",1.154,1.149,1.149,-0.4,-0.4
+"TP8 x5, +0.34s overhead rete su TTFT",1.123,1.117,1.117,-0.5,-0.5
+"TP8 x5, SLO largo (TTFT 5s, TPOT 100ms)",1.571,1.56,1.56,-0.7,-0.7
+"TP8 x5, SLO stretto (TTFT 0.5s, TPOT 30ms)",0.3,0.3,0.3,0.0,0.0
+"TP8 x8 (64 GPU), richieste mancanti incluse come minime",0.97,1.065,1.07,10.3,9.8

@@ -1,0 +1,32 @@
+# Data: not redistributed here (each data set has its own licence); the fetch and extract scripts in sim/ rebuild it
+dl/
+sim/trace_*.csv
+sim/val/
+
+# Paper text and PDFs stay private until the course submission (plagiarism checks match public text)
+paper/*
+!paper/build_paper.py
+*.pdf
+*.zip
+
+# Early feasibility study, slides and replay page (not needed to reproduce the paper)
+analysis/
+kit/
+out_harvard/
+out_synth/
+deck/
+deck_img/
+deck_short/
+visuals/
+risultati/*.md
+risultati/*.py
+risultati/*.json
+risultati/simulatore/
+risultati/log_*.txt
+risultati_rerun.log
+
+__pycache__/
+*.pyc
+
+# request-level extract from the Chutes trace (data, not results)
+risultati/single_model_requests_*.csv

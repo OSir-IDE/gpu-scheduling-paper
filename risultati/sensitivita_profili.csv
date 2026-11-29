@@ -1,0 +1,17 @@
+scenario,policy,GPU_min,slo_corte_pct,slo_lunghe_pct,capacita_40GPU
+base,fcfs,40,97.55,92.99,1.154
+base,spf,40,97.49,92.97,1.149
+attention >4k x0.5,fcfs,40,98.11,95.17,1.218
+attention >4k x0.5,spf,40,98.1,95.26,1.212
+attention >4k x2,fcfs,40,96.14,88.6,1.038
+attention >4k x2,spf,40,96.28,88.72,1.028
+attention >4k x3,fcfs,48,97.02,90.1,0.922
+attention >4k x3,spf,48,97.08,89.92,0.922
+attention tutta x1.5,fcfs,48,97.69,91.91,0.975
+attention tutta x1.5,spf,48,97.79,91.76,0.975
+MLP x1.25,fcfs,48,97.13,91.3,0.912
+MLP x1.25,spf,48,97.11,91.08,0.912
+nessuna correzione GQA (decode x8),fcfs,56,97.06,91.23,0.738
+nessuna correzione GQA (decode x8),spf,56,97.01,90.92,0.732
+"pessimistico: att x1.5, >4k x2, MLP x1.25",fcfs,64,97.14,89.32,0.68
+"pessimistico: att x1.5, >4k x2, MLP x1.25",spf,64,97.08,88.85,0.685

@@ -1,0 +1,4 @@
+workload,models,models_8plus,alloc_gpus_mean,busy_gpus_mean,busy_share_of_alloc,fleet_alloc_peak_over_trough,fleet_busy_peak_over_trough,median_model_alloc_peak_over_trough,median_model_busy_peak_over_mean,median_model_alloc_mean_over_busy_peak
+online,2213,631,32584,5942,0.182,1.07,2.54,1.2,2.15,3.14
+offline,11832,10529,53137,17115,0.322,2.07,3.87,2.82,2.4,5.4
+all,13930,11084,85721,23057,0.269,1.55,3.13,2.68,2.38,5.22

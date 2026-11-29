@@ -1,0 +1,13 @@
+scenario,policy,demand,min_gpus
+S0 everyone strict,fcfs,1.0,40.0
+S0 everyone strict,fcfs,1.5,56.0
+S0 everyone strict,priority,1.0,40.0
+S0 everyone strict,priority,1.5,56.0
+"S1 urgent strict, others relaxed",fcfs,1.0,40.0
+"S1 urgent strict, others relaxed",fcfs,1.5,56.0
+"S1 urgent strict, others relaxed",priority,1.0,40.0
+"S1 urgent strict, others relaxed",priority,1.5,56.0
+"S2 urgent premium, others relaxed",fcfs,1.0,
+"S2 urgent premium, others relaxed",fcfs,1.5,
+"S2 urgent premium, others relaxed",priority,1.0,
+"S2 urgent premium, others relaxed",priority,1.5,

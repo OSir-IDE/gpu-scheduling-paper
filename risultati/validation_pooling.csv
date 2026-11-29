@@ -1,0 +1,4 @@
+test,separate_gpus,shared_gpus,saving_pct,note
+BurstGPT pooling,48.0,48.0,0.0,
+Azure 2023 pooling,,,,target not reachable at any size tested
+"Azure 2023 pooling, 8-GPU replicas",,,,target not reachable at any size tested

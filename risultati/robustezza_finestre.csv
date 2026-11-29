@@ -1,0 +1,13 @@
+finestra,richieste,minuti,policy,GPU_min,GPU_fisse,max_demand_scale
+rg1490,18602,82,fcfs,32,32,1.181
+rg1490,18602,82,spf,32,32,1.233
+rg1490,18602,82,sjf_oracle,32,32,1.228
+rg1501,76864,91,fcfs,40,40,1.028
+rg1501,76864,91,spf,40,40,1.022
+rg1501,76864,91,sjf_oracle,40,40,1.028
+rg1505,49297,82,fcfs,24,24,1.291
+rg1505,49297,82,spf,24,24,1.312
+rg1505,49297,82,sjf_oracle,24,24,1.307
+rg1500 seconda meta' (test),43221,49,fcfs,40,40,1.059
+rg1500 seconda meta' (test),43221,49,spf,40,40,1.059
+rg1500 seconda meta' (test),43221,49,sjf_oracle,40,40,1.054
