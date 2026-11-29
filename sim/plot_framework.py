@@ -21,7 +21,7 @@ ax.text(1.0, -0.27, "Variability of demand over the day  →", ha="center", font
 ax.text(-0.05, 0.5, "No: one model,\nowned GPUs", ha="right", va="center", fontsize=9, color=MUT)
 ax.text(-0.05, 1.5, "Yes: across models\nor a rental market", ha="right", va="center", fontsize=9, color=MUT)
 ax.text(-0.52, 1.0, "Can freed capacity be shared?  →", rotation=90, ha="center", va="center", fontsize=10, weight="bold", color=INK)
-ax.text(1.0, 2.1, "In every quadrant, 3–10× yearly demand growth absorbs the gain within months:\npurchases are deferred, not avoided.",
+ax.text(1.0, 2.1, "In every quadrant, 3–10× yearly demand growth absorbs the gain within months:\nadditional purchases are deferred, not avoided.",
         ha="center", fontsize=9, style="italic", color=INK)
 fig.subplots_adjust(left=0.01, right=0.99, top=0.98, bottom=0.02)
-fig.savefig("risultati/fig20_framework.png", dpi=200); print("written fig20_framework.png")
+fig.savefig("risultati/fig20_framework.png", dpi=200, bbox_inches="tight", pad_inches=0.25); print("written fig20_framework.png")

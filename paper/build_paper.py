@@ -29,6 +29,11 @@ html = markdown.markdown(body, extensions=["tables"])
 # abstract block: everything between "Abstract" heading and section 1
 html = re.sub(r"(<h2>Abstract</h2>)(.*?)(?=<h2>1 )", lambda m: f'<div class="abstract">{m.group(1)}{m.group(2)}</div>', html, flags=re.S)
 html = re.sub(r"<p><strong>(Figure \d+\.)</strong>", r'<p class="cap"><strong>\1</strong>', html)
+# keep each figure on the same page as its caption
+html = re.sub(r'(<p>\s*<img class="fig[^>]*>\s*</p>)\s*(<p class="cap">.*?</p>)', r'<div class="fb">\1\2</div>', html, flags=re.S)
+# plain-text exponents such as ^(1/0.849) and ^(L/12) become superscripts
+html = re.sub(r"\^\(([^()]*)\)", r"<sup>\1</sup>", html)
+html = re.sub(r"\^(\d+(?:\.\d+)?)", r"<sup>\1</sup>", html)
 html = re.sub(r"<p><em>(Table \d+\..*?)</em></p>", r'<p class="tcap"><strong>\1</strong></p>', html)
 html = re.sub(r"(<h2>References</h2>)(.*)$", lambda m: f'{m.group(1)}<div class="refs">{m.group(2)}</div>', html, flags=re.S)
 css = f"""@page {{ size: A4; margin: 2.5cm 2.5cm 2.2cm 2.5cm; @bottom-center {{ content: counter(page); font: 9pt 'Times New Roman'; }} }}
@@ -47,7 +52,7 @@ table {{ border-collapse: collapse; width: 100%; font-size: {PT - 2}pt; margin: 
 th {{ border-top: 1.2px solid #000; border-bottom: 0.8px solid #000; padding: 2pt 4pt; }}
 td {{ padding: 2pt 4pt; vertical-align: top; }} tr:last-child td {{ border-bottom: 1.2px solid #000; }}
 .refs p {{ font-size: {PT - 1.5}pt; padding-left: 14pt; text-indent: -14pt; margin-bottom: 2.5pt; text-align: left; }}
-em {{ font-style: italic; }}"""
+em {{ font-style: italic; }} .fb {{ break-inside: avoid; }}"""
 out = f"""<!doctype html><html><head><meta charset="utf-8"><title>{title.lstrip('# ').strip()}</title><style>{css}</style></head>
 <body><h1>{title.lstrip('# ').strip()}</h1><p class="authors">{AUTHORS}<br>International Operations and Global Supply Chain · Luiss · 2026</p>{html}</body></html>"""
 open("paper/paper_15p.html", "w", encoding="utf8").write(out)
