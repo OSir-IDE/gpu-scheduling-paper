@@ -10,6 +10,8 @@ FIG = {1: "fig5_autoscale_24h.png", 2: "fig16_calibrated_fleet.png", 3: "fig15_m
 WIDE = {1, 3, 4, 5}   # figures with small text or two panels are printed at full width
 md = open("paper/paper_15p.md", encoding="utf8").read()
 md = re.sub(r"^Compact version for submission.*\n", "", md, flags=re.M)
+if AUTHORS == "Group 7":   # anonymous version: the repository URL names an author
+    md = md.replace("https://github.com/OSir-IDE/gpu-scheduling-paper", "[repository link withheld for anonymous review]")
 md = md.replace("&#91;", "[").replace("\\[", "[").replace("\\]", "]")
 md = re.sub(r"\s*\[(?:[A-Z]\.\d(?:[–\-][A-Z]?\.?\d)?|E\d\.\d|[A-Z]\.\d)(?:,\s*(?:[A-Z]\d?\.\d(?:[–\-][A-Z]?\.?\d)?))*\]", "", md)
 _seen = [0]
