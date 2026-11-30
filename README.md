@@ -67,6 +67,7 @@ Approximate run times are on the machine above. Each script's docstring explains
 | Real fleet comparison (V.3) | `python sim/val_observed_instances.py` | <1 min | `val_observed_instances.csv`, `fig12` |
 | Who generates the traffic (D.1) | `python sim/user_concentration.py` | ~1 min | `user_concentration.csv` |
 | Three model days without shared replicas, and at 1.5× / 2× demand (P.6, P.7) | `python sim/run_pool3_hourly.py`; `python sim/run_pool3_hourly.py demand` | ~20 min each | `ext_pool3_hourly.csv`, `ext_pool3_demand.csv` |
+| Loading not free, and slow MoE models (M.5, P.8) | `python sim/loadahead_check.py` (after M.4 and P.6); `MOE_SPEED=1.0 SUF=_moe1 python sim/run_pool3_hourly.py` | <1 min; ~25 min | `loadahead_check.csv`, `ext_pool3_hourly_moe1.csv` |
 | Pooling with replicas sized per model, GPUs reassigned every 15 or 5 min (M.4) | `python sim/run_ext_sized_replicas.py` (after the data of M.1; `UNKNOWN_GPUS=1` or `8` with `WINDOWS=rg3000,rg4500 VARIANTS=sized` for the size check) | ~2 h | `ext_sized_replicas*.csv` |
 | Pooling many models (M.1–M.3) | `python sim/run_ext_many_models.py`; `MODE=short python sim/run_ext_many_models.py` (uses `dl/rg*_full.parquet`) | ~25 min each | `ext_many_models*.csv` |
 | Calibration to the real fleet (C.1) | `python sim/run_calibrate_fleet.py` (after `val_observed_instances.py`) | ~10 min | `calibrate_fleet.csv` |

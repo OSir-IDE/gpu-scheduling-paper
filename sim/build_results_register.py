@@ -209,6 +209,20 @@ add("G.5", "H2", "Purchase deferral from the three model days without a shared r
     f"{d6p.deferral_months.min():.1f}–{d6p.deferral_months.max():.1f} months (γ {100 * d6p.gamma.min():.0f}–{100 * d6p.gamma.max():.0f}%); none where the gain is zero (sized replicas, 15 min); "
     f"with the gains measured at 1.5× and 2× demand (P.7): {d6d.deferral_months.min():.1f}–{d6d.deferral_months.max():.1f} months",
     "growth 3× or 10× a year; lead time 3 or 6 months; 48 months, 200 paths", "ext_deferral_p6.csv", "–", "ext_deferral_pooling.py")
+la = rd("loadahead_check.csv"); lm = la[la.test.str.startswith("M.4")].groupby(["variant", "dt_min"])[["saving_free", "saving_load_ahead"]].median()
+lp = la[la.test.str.startswith("P.6")].set_index(["variant", "dt_min"])
+add("M.5", "H1b", "Pooling without shared replicas when loading a model is not free: incoming replicas loaded before outgoing ones are released (both held across every switch)",
+    f"30 models, every 5 min, median saving: 8-GPU replicas {100 * lm.loc[('8gpu', 5)].saving_free:.0f}% → {100 * lm.loc[('8gpu', 5)].saving_load_ahead:.0f}%, sized replicas {100 * lm.loc[('sized', 5)].saving_free:.0f}% → {100 * lm.loc[('sized', 5)].saving_load_ahead:.0f}%; "
+    f"every 15 min: {100 * lm.loc[('8gpu', 15)].saving_free:.0f}% → {100 * lm.loc[('8gpu', 15)].saving_load_ahead:.0f}% and {100 * lm.loc[('sized', 15)].saving_free:.0f}% → {100 * lm.loc[('sized', 15)].saving_load_ahead:.0f}%; "
+    f"three model days (P.6): unchanged ({100 * lp.loc[('8gpu', 60)].saving_load_ahead:.0f}% hourly, {100 * lp.loc[('8gpu', 15)].saving_load_ahead:.0f}% every 15 min)",
+    "Computed from the M.4 and P.6 runs (no new simulation); an upper bound on the cost of loads shorter than one interval",
+    "loadahead_check.csv", "–", "loadahead_check.py")
+mo = rd("ext_pool3_hourly_moe1.csv").set_index(["variant", "dt_min"])
+add("P.8", "H1b", "P.6 with mixture-of-experts models as slow as a dense 72B replica (speed factor 1 for DeepSeek-R1 instead of its active-parameter estimate)",
+    f"Replicas sized per model: dedicated {mo.loc[('sized', 60)].dedicated_gpus} GPUs hourly ({mo.loc[('sized', 60)].per_model}), pooled {mo.loc[('sized', 60)].pooled_gpus}, saving {100 * mo.loc[('sized', 60)].saving:.0f}%; "
+    f"every 15 min {100 * mo.loc[('sized', 15)].saving:.0f}% (P.6: 6% and 0%); 8-GPU replicas unchanged",
+    "Pessimistic check on the MoE speed assumption of M.4/P.6; DeepSeek-R1 on 16-GPU replicas",
+    "ext_pool3_hourly_moe1.csv", "–", "MOE_SPEED=1.0 SUF=_moe1 python sim/run_pool3_hourly.py")
 pd7 = rd("ext_pool3_demand.csv")
 fm7 = lambda v: "; ".join(f"{d:g}×: {100 * g[g.dt_min == 60].saving.iloc[0]:.0f}% hourly, {100 * g[g.dt_min == 15].saving.iloc[0]:.0f}% every 15 min" for d, g in pd7[pd7.variant == v].groupby("demand"))
 add("P.7", "H1b, H2", "Does the pooling gain without shared replicas hold as demand grows? P.6 repeated at 1×, 1.5× and 2× demand (arrivals compressed)",

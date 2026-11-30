@@ -62,11 +62,11 @@ if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "demand":
 elif __name__ == "__main__":
     J = [(m, v) for m in DAYS for v in ("8gpu", "sized")]
     with Pool(6) as p: R = pd.DataFrame(p.map(job, J))
-    R.to_json("risultati/ext_pool3_hourly_runs.json", orient="records")
+    SUF = os.environ.get("SUF", ""); R.to_json(f"risultati/ext_pool3_hourly_runs{SUF}.json", orient="records")
     out = []
     for v, G in R.groupby("variant"):
         for dt in DTS:
             L = max(len(x) for x in G[f"need_{dt}"]); mat = np.array([np.pad(x, (0, L - len(x))) for x in G[f"need_{dt}"]])
             ded, pool = int(mat.max(axis=1).sum()), int(mat.sum(axis=0).max())
             out.append(dict(variant=v, dt_min=dt, dedicated_gpus=ded, per_model=mat.max(axis=1).tolist(), pooled_gpus=pool, saving=round(1 - pool / ded, 3)))
-    O = pd.DataFrame(out); O.to_csv("risultati/ext_pool3_hourly.csv", index=False); print(O.to_string(index=False))
+    O = pd.DataFrame(out); O.to_csv(f"risultati/ext_pool3_hourly{SUF}.csv", index=False); print(O.to_string(index=False))

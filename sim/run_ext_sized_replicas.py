@@ -59,6 +59,7 @@ def replica_plan(name, variant):
     g = next(t for t in (1, 2, 4, 8) if P * bpp / t <= REF_GB_PER_GPU or t == 8)
     if P * bpp / g > MAX_GB_PER_GPU: g = 16          # weights do not fit on one 8-GPU node (DeepSeek-V3/R1, LongCat): two nodes
     s = min(1.5, max(0.25, A * bpp / g / REF_GB_PER_GPU))
+    if A < P and os.environ.get("MOE_SPEED"): s = float(os.environ["MOE_SPEED"])   # check: MoE as slow as stated
     return g, s
 
 
