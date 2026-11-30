@@ -114,7 +114,7 @@ add("O.4", "–", "30% urgent requests: shared+priority / two pools same target 
 # ---------- Purchases over time (H2)
 gr = rd("ext_growth_summary.csv"); gr = gr[gr.gamma > 0]
 add("G.1", "H2", "Purchase deferral with γ on peak GPUs (pooling 15–23%), 3–6 month lead time",
-    f"{gr.deferral_months.min():.1f} to {gr.deferral_months.max():.1f} months; queue scheduling (γ 0): none",
+    f"{gr.deferral_months.min():.1f} to {gr.deferral_months.max():.1f} months (break-even formula T: {gr[gr.gamma > 0].formula_deferral_months.min():.1f}–{gr[gr.gamma > 0].formula_deferral_months.max():.1f}); queue scheduling (γ 0): none",
     "growth 3× or 10× a year, 24 months, 200 paths", "ext_growth_summary.csv", "fig7_growth_year.png", "ext_growth_year.py")
 lt = rd("ext_leadtime_summary.csv"); lt0 = lt[lt.gamma == 0].pivot_table(index="lead_time_months", columns="G", values="bullwhip")
 add("G.2", "H2", "Bullwhip ratio by GPU lead time (3 / 6 / 12 / 18 months), growth 3× and 10× a year",
@@ -145,7 +145,7 @@ dd = lambda v: q(v, 15, "dedicated_gpus").median()
 add("M.4", "H1b", "Pooling without shared replicas: GPUs reassigned between models every 5 or 15 min, one model per replica; saving vs dedicated replicas, median of 6 windows [min–max], by number of models",
     f"Replicas sized per model, 5 min: {fm('sized', 5)}. 15 min: {fm('sized', 15)}. All on 8-GPU replicas, 5 min: {fm('8gpu', 5)}. "
     f"Dedicated GPUs for 30 models, 15 min: {dd('sized').loc[30]:.0f} sized vs {dd('8gpu').loc[30]:.0f} on 8-GPU replicas",
-    f"Replica 1/2/4/8 GPUs at ≤18 GB of weights per GPU (the 72B reference), speed scaled by active weights per GPU (stylised); 95% on time in every interval (per-interval long-prompt ceiling); models of unknown size at 4 GPUs (window rg4500, 30 models, 5 min: {100 * uu[1]:.0f}% at 1 GPU, {100 * u4:.0f}% at 4, {100 * uu[8]:.0f}% at 8); windows of 50–98 min",
+    f"Replica 1/2/4/8 GPUs at ≤18 GB of weights per GPU (the 72B reference), 16 where weights exceed 80% of one 8-GPU node, speed scaled by active weights per GPU (stylised); 95% on time in every interval (per-interval long-prompt ceiling); models of unknown size at 4 GPUs (window rg4500, 30 models, 5 min: {100 * uu[1]:.0f}% at 1 GPU, {100 * u4:.0f}% at 4, {100 * uu[8]:.0f}% at 8); windows of 50–98 min",
     "ext_sized_replicas.csv, ext_sized_replicas_unknown1.csv, ext_sized_replicas_unknown8.csv", "–", "run_ext_sized_replicas.py")
 p6 = rd("ext_pool3_hourly.csv").set_index(["variant", "dt_min"])
 add("P.6", "H1b", "Three model days of P.1 without a shared replica: GPUs reassigned between the three models every 60 or 15 min, one model per replica",
@@ -188,7 +188,7 @@ add("V.6", "Data", "Fixed GPUs needed if requests without token counts were real
     "validation_summary.csv", "–", "run_validation_more.py")
 sm = rd("sensitivita_token_mancanti.csv").set_index(["scenario", "policy"]).GPU_min
 add("V.7", "Data", "Requests without token counts: what they look like, and fixed GPUs if served as minimal requests (433 tokens in, 1 out)",
-    f"Token counts and first-token time all null; median latency 0.29 s vs 1.9 s for complete requests; same 2 users; bursts up to 4,064 a minute. "
+    f"{100 * (1 - sm.index.get_level_values(0).size * 0 - 85651 / 136329):.0f}% of requests (50,678 of 136,329 in the reference window); token counts and first-token time all null; median latency 0.29 s vs 1.9 s for complete requests; same 2 users; bursts up to 4,064 a minute. "
     f"As minimal requests: {sm.filter(like='B:').min()}–{sm.filter(like='B:').max()} GPUs vs {sm.filter(like='A:').iloc[0]}",
     "Qwen2.5-72B 98-minute reference window (rg1500); FCFS / shortest-prompt-first; the trace has no status field, so failure is inferred, not recorded",
     "sensitivita_token_mancanti.csv", "–", "missing_tokens.py, sens_missing.py")
@@ -241,7 +241,7 @@ add("G.4", "H2", "Sensitivity of the pooling deferral (γ 15–23%, 3 models) to
     + "; ".join(f"{a}: {g.deferral_min.min():.1f}–{g.deferral_max.max():.1f}" for a, g in sp.groupby("assumption", sort=False)),
     "Capacity exponent 0.75–1.0; demand noise σ 0.05–0.20; safety margin 0–20%; Holt α 0.3–0.7; growth 3× and 10×; lead time 3 and 6 months",
     "sensitivity_planning.csv", "–", "sensitivity_planning.py")
-add("R.2", "H1b", "Sensitivity of own-or-rent (R.1) to cost assumptions: installed cost $25k–40k, life 3–5 years, running-cost markup ×1–2",
+add("R.2", "H1b", "Sensitivity of own-or-rent (R.1) to cost assumptions: installed cost $25k–40k, life 3–5 years, power and operations adding 0–100% to capital (cost ×1–2)",
     "; ".join(f"rent ${p:.2f}: r {g.r.min():.2f}–{g.r.max():.2f}, reference day owns {100 * g.ref_owned_share.min():.0f}–{100 * g.ref_owned_share.max():.0f}% of its peak"
               for p, g in sr.groupby("rent")),
     "Reference day; owned share read from R.1 at the nearest r; r above 0.95 means renting everything is cheaper",
