@@ -8,7 +8,7 @@ fig, (a1, a2) = plt.subplots(2, 1, figsize=(8, 6.0), sharex=True, gridspec_kw=di
 hrs = np.arange(M) / 60
 a1.fill_between(hrs, np.convolve(np.array(d["demand"]["tok_in"]) / 1e6, np.ones(10) / 10, "same"), color="#94a3b8", alpha=.6, lw=0)
 a1.set_ylabel("Million input tokens\nper minute (10-min avg)")
-a1.set_title("Over the day, GPU work per hour falls about 30-fold from its peak; autoscaling pays off", fontsize=10, loc="left")
+a1.set_title("Over the day, GPU work per hour falls about 30-fold from its peak; on this day autoscaling pays off", fontsize=10, loc="left")
 for sc, p in d["policies"].items():
     lab = "Fixed 40 GPUs" if sc == "static" else p["label"]
     a2.step(np.array(p["t"]) / 3600, 8 * (np.array(p["active"]) + np.array(p["starting"]) + np.array(p["draining"])), where="post",

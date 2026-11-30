@@ -5,8 +5,8 @@ import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
 INK, MUT = "#13202D", "#55606b"
 Q = {  # (col, row): (title, lines, colour)
-    (0, 0): ("Buy for the peak, run it fixed", ["Flat demand from one model:", "fixed capacity is efficient.", "Autoscaling costs 13–63% more GPU-hours.", "Queue order saves no GPUs."], "#eef0f2"),
-    (1, 0): ("Autoscale, but still buy the peak", ["Saves up to 22% of GPU-hours", "if replicas start within a minute.", "Peak to own rises: 128 vs. 40 GPUs.", "Fails the target from 2-min start-up."], "#fdf1e3"),
+    (0, 0): ("Buy for the peak, run it fixed", ["Flat demand from one model:", "fixed capacity is efficient.", "Autoscaling saves at most 17% of", "GPU-hours, or loses up to 63%."], "#eef0f2"),
+    (1, 0): ("Autoscale, but still buy the peak", ["Saves 22% of GPU-hours with 1-min", "start-up, 40% at 10 s; fails from 2 min.", "Peak to own rises: 128 vs. 40 GPUs.", "Queue order saves no GPUs."], "#fdf1e3"),
     (0, 1): ("Size replicas, then pool", ["Right-size replicas to each model.", "Pooling saves 0–13% when GPUs move", "between models; 23–64% only", "if models share replicas."], "#e6f4ee"),
     (1, 1): ("Own the base, rent the peak", ["Own 40–60% of the peak fleet,", "rent the rest by the hour:", "11–31% lower cost.", "Needs rental capacity when it peaks."], "#e3f0ea"),
 }
