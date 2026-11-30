@@ -24,7 +24,7 @@ def deferral(G, L, gamma, b=B0, sigma=0.10, safety=0.10, alpha=0.5, beta=0.3, se
             for m in range(MONTHS):
                 inst += pipe[m]
                 if m > 0: l0 = lev; lev = alpha * logD[m] + (1 - alpha) * (lev + tr); tr = beta * (lev - l0) + (1 - beta) * tr
-                o = max(0.0, need(np.exp(lev + tr * L), g) * (1 + safety) - inst - pipe[m + 1:m + L + 1].sum()); pipe[m + L] += o; o_.append(o)
+                o = max(0.0, need(np.exp(lev + tr * L), g) * (1 + safety) - inst - pipe[m + 1:m + L + 1].sum()); pipe[m + L] += o; inst += o if L == 0 else 0.0; o_.append(o)
             cs.append(np.cumsum(o_))
         return np.mean(cs, axis=0)
     base, c = cum(0.0), cum(gamma); ref = base[11]; i = np.searchsorted(c, ref)

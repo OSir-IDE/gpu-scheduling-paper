@@ -37,7 +37,7 @@ def cum_orders(G, L, gamma, seed=0):
             if m > 0:
                 l0 = lev; lev = ALPHA * logD[m] + (1 - ALPHA) * (lev + tr); tr = BETA * (lev - l0) + (1 - BETA) * tr
             target = need(np.exp(lev + tr * L), gamma) * (1 + SAFETY)
-            o = max(0.0, target - installed - pipeline[m + 1:m + L + 1].sum()); pipeline[m + L] += o; orders.append(o)
+            o = max(0.0, target - installed - pipeline[m + 1:m + L + 1].sum()); pipeline[m + L] += o; installed += o if L == 0 else 0.0; orders.append(o)   # L = 0: delivered at once
         cums.append(np.cumsum(orders))
     return np.mean(cums, axis=0)
 

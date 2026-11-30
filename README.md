@@ -82,7 +82,7 @@ Approximate run times are on the machine above. Each script's docstring explains
 | Compact paper PDF | export the doc tab "Paper (15 pages)" as Markdown to `paper/paper_15p.md`; `python paper/build_paper.py 12`; print `paper/paper_15p.html` with Edge (`msedge --headless --print-to-pdf`) | seconds | `paper/Group7_paper_compact.pdf` |
 | Replay page | `python visuals/build_replay.py` | seconds | `visuals/gpu_cluster_replay.html`, `replay_data.json` |
 
-`python sim/test_simulator.py` runs the unit tests of the simulator core.
+`python sim/test_simulator.py` runs the unit tests of the simulator core; `python sim/test_planning.py` checks the planning model (a scenario against itself gives 0, a one-month shift gives 1, and without noise it reproduces the break-even formula for lead times 0, 1 and 3).
 
 ## Main limitations (see the paper's Limitations section)
 
