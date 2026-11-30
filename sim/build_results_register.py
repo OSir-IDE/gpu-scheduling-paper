@@ -204,10 +204,17 @@ add("G.3", "H2", "Purchase deferral from pooling N models (planning model), mont
     "; ".join(f"{n} models: {up[n][0]:.1f}–{up[n][1]:.1f} / {lo[n][0]:.1f}–{lo[n][1]:.1f} / {min(nss[n][0], ns8[n][0]):.1f}–{max(nss[n][1], ns8[n][1]):.1f}" for n in sorted(up)),
     "γ = median M.1 saving, 1 − 1/M.3 ratio, or median M.4 saving (5 min); growth 3× or 10× a year; lead time 3 or 6 months; 48 months, 200 paths; never reaches a 12–18-month chip lead time",
     "ext_deferral_pooling.csv", "fig18_deferral_pooling.png", "ext_deferral_pooling.py")
-d6 = rd("ext_deferral_p6.csv"); d6p = d6[d6.gamma > 0]
-add("G.5", "H2", "Purchase deferral from the three model days without a shared replica (P.6 gains, planning model)",
-    f"{d6p.deferral_months.min():.1f}–{d6p.deferral_months.max():.1f} months (γ {100 * d6p.gamma.min():.0f}–{100 * d6p.gamma.max():.0f}%); none where the gain is zero (sized replicas, 15 min)",
+d6 = rd("ext_deferral_p6.csv"); d6p = d6[(d6.gamma > 0) & (d6.demand == 1)]; d6d = d6[d6.demand > 1]
+add("G.5", "H2", "Purchase deferral from the three model days without a shared replica (P.6 gains, planning model; same fleet installed in both scenarios)",
+    f"{d6p.deferral_months.min():.1f}–{d6p.deferral_months.max():.1f} months (γ {100 * d6p.gamma.min():.0f}–{100 * d6p.gamma.max():.0f}%); none where the gain is zero (sized replicas, 15 min); "
+    f"with the gains measured at 1.5× and 2× demand (P.7): {d6d.deferral_months.min():.1f}–{d6d.deferral_months.max():.1f} months",
     "growth 3× or 10× a year; lead time 3 or 6 months; 48 months, 200 paths", "ext_deferral_p6.csv", "–", "ext_deferral_pooling.py")
+pd7 = rd("ext_pool3_demand.csv")
+fm7 = lambda v: "; ".join(f"{d:g}×: {100 * g[g.dt_min == 60].saving.iloc[0]:.0f}% hourly, {100 * g[g.dt_min == 15].saving.iloc[0]:.0f}% every 15 min" for d, g in pd7[pd7.variant == v].groupby("demand"))
+add("P.7", "H1b, H2", "Does the pooling gain without shared replicas hold as demand grows? P.6 repeated at 1×, 1.5× and 2× demand (arrivals compressed)",
+    f"8-GPU replicas: {fm7('8gpu')}. Replicas sized per model: {fm7('sized')}",
+    "Three model days of P.1; minimum replicas recomputed at each demand level; the gain moves with replica rounding but shows no downward trend",
+    "ext_pool3_demand.csv", "–", "run_pool3_hourly.py demand")
 
 sq = rd("sqrt_staffing_rules.csv").iloc[0]
 add("S.1", "Method, H1b", "Square-root safety-staffing rule from call centres (n = R + β√R) vs simulator, pooled fleets of 10–30 models",

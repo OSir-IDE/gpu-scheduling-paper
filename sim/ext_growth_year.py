@@ -34,7 +34,7 @@ def run_case(G, L, gamma, seed=0, MONTHS=MONTHS):
         eps = rng.normal(0, SIGMA, MONTHS + L + 1)
         logD = np.cumsum(np.r_[0.0, np.full(MONTHS + L, mu)]) + eps
         D = np.exp(logD)
-        installed = need(D[0], gamma) * (1 + SAFETY)
+        installed = need(D[0], 0.0) * (1 + SAFETY)   # software arrives on the baseline fleet already installed
         pipeline = np.zeros(MONTHS + L + 1)
         lev, tr = logD[0], mu
         orders, short, idle, needs = [], 0, [], []

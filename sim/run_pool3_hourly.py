@@ -24,18 +24,18 @@ def load(f):
 
 
 def job(j):
-    name, variant = j; T = load(DAYS[name]); g, s = S.replica_plan(name, variant)
+    name, variant = j[:2]; DS = j[2] if len(j) > 2 else 1.0; T = load(DAYS[name]); g, s = S.replica_plan(name, variant)
     P = S.ScaledPM(S.pm(), s); kv = int(KV_CAPACITY * g / 8)
-    bins = {dt: (T[:, 0] // (60 * dt)).astype(int) for dt in DTS}; nb = {dt: bins[dt].max() + 1 for dt in DTS}
+    bins = {dt: (T[:, 0] / DS // (60 * dt)).astype(int) for dt in DTS}; nb = {dt: bins[dt].max() + 1 for dt in DTS}
     cnt = {dt: np.bincount(bins[dt], minlength=nb[dt]) for dt in DTS}
     def shares(n):
-        res, _ = simulate_autoscale(T[:, :3], P, "fixed", None, n0=n, n_max=max(64, n), kv_cap=kv)
+        res, _ = simulate_autoscale(T[:, :3], P, "fixed", None, n0=n, n_max=max(64, n), kv_cap=kv, demand_scale=DS)
         idx = res[:, 6].astype(int); ok = (res[:, 1] <= 2.0) & ((res[:, 3] <= 0.05) | (res[:, 4] <= 1))
         return {dt: np.bincount(bins[dt][idx], weights=ok, minlength=nb[dt]) / np.maximum(cnt[dt], 1) for dt in DTS}
-    amp = shares(40); tgt = {dt: np.minimum(TARGET, amp[dt] - 0.01) for dt in DTS}
+    amp = shares(80); tgt = {dt: np.minimum(TARGET, amp[dt] - 0.01) for dt in DTS}
     need = {dt: (cnt[dt] > 0).astype(int) for dt in DTS}          # intervals under MIN_REQ: one replica while active
     todo = {dt: cnt[dt] >= MIN_REQ for dt in DTS}
-    for n in range(1, 41):
+    for n in range(1, 81):
         sh = shares(n)
         for dt in DTS:
             hit = todo[dt] & (sh[dt] >= tgt[dt]); need[dt][hit] = n; todo[dt] &= ~hit
@@ -44,7 +44,22 @@ def job(j):
                 **{f"need_{dt}": (need[dt] * g).tolist() for dt in DTS})
 
 
-if __name__ == "__main__":
+def demand_test():
+    """P.7: does the pooling gain hold as demand grows? Same test at 1x, 1.5x and 2x demand (arrivals compressed)."""
+    J = [(m, v, ds) for m in DAYS for v in ("8gpu", "sized") for ds in (1.0, 1.5, 2.0)]
+    with Pool(6) as p: R = pd.DataFrame(p.map(job, J)).assign(demand=[j[2] for j in J])
+    out = []
+    for (v, ds), G in R.groupby(["variant", "demand"]):
+        for dt in DTS:
+            L = max(len(x) for x in G[f"need_{dt}"]); mat = np.array([np.pad(x, (0, L - len(x))) for x in G[f"need_{dt}"]])
+            ded, pool = int(mat.max(axis=1).sum()), int(mat.sum(axis=0).max())
+            out.append(dict(variant=v, demand=ds, dt_min=dt, dedicated_gpus=ded, pooled_gpus=pool, saving=round(1 - pool / ded, 3)))
+    O = pd.DataFrame(out); O.to_csv("risultati/ext_pool3_demand.csv", index=False); print(O.to_string(index=False))
+
+
+if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "demand":
+    demand_test()
+elif __name__ == "__main__":
     J = [(m, v) for m in DAYS for v in ("8gpu", "sized")]
     with Pool(6) as p: R = pd.DataFrame(p.map(job, J))
     R.to_json("risultati/ext_pool3_hourly_runs.json", orient="records")

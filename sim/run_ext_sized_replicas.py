@@ -4,7 +4,8 @@ Why: in M.1 every model runs on the 72B engine and gets whole 8-GPU replicas, an
 replica serve every model at once (no weight loading, no limit on resident models). Small models then waste most of
 a dedicated replica, which inflates the pooling gain. Here:
  - Replica size by model: the smallest of 1, 2, 4, 8 GPUs that keeps weights at or below 18 GB per GPU, the ratio of
-   our 72B reference (144 GB on 8 GPUs); capped at 8 (DeepSeek-V3/R1 class). Sizes come from the model name
+   our 72B reference (144 GB on 8 GPUs), capped at 8; models whose weights exceed 80% of 8 H100s' memory
+   (DeepSeek-V3/R1 and LongCat-Flash in FP8) get 16 GPUs, two nodes. Sizes come from the model name
    (table SIZE below); models of unknown size (fine-tunes named "Affine-*") get UNKNOWN_GPUS (4; 1 and 8 as checks).
  - Speed: iteration time of the 72B engine x s, s = active weight GB per GPU / 18, clamped to [0.25, 1.5]
    (memory-bound decode reads the active weights); KV-cache per replica 1.2M tokens x GPUs/8. Stylised, stated.
@@ -29,6 +30,7 @@ from autoscale import simulate_autoscale
 from simulator import KV_CAPACITY
 
 REF_GB_PER_GPU = 144 / 8
+MAX_GB_PER_GPU = 0.8 * 80                          # weights may fill at most 80% of an H100's 80 GB
 UNKNOWN_GPUS = int(os.environ.get("UNKNOWN_GPUS", 4))
 DTS = (15, 5)
 # name pattern -> (total params B, active params B, bytes per param)
@@ -55,6 +57,7 @@ def replica_plan(name, variant):
         P = A = {1: 8, 2: 14, 4: 32, 8: 72}[UNKNOWN_GPUS]; bpp = 2
         return UNKNOWN_GPUS, min(1.5, max(0.25, A * bpp / UNKNOWN_GPUS / REF_GB_PER_GPU))
     g = next(t for t in (1, 2, 4, 8) if P * bpp / t <= REF_GB_PER_GPU or t == 8)
+    if P * bpp / g > MAX_GB_PER_GPU: g = 16          # weights do not fit on one 8-GPU node (DeepSeek-V3/R1, LongCat): two nodes
     s = min(1.5, max(0.25, A * bpp / g / REF_GB_PER_GPU))
     return g, s
 

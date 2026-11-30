@@ -20,7 +20,7 @@ def deferral(G, L, gamma, b=B0, sigma=0.10, safety=0.10, alpha=0.5, beta=0.3, se
         rng = np.random.default_rng(seed); mu = np.log(G) / 12; cs = []
         for _ in range(PATHS):
             eps = rng.normal(0, sigma, MONTHS + L + 1); logD = np.cumsum(np.r_[0.0, np.full(MONTHS + L, mu)]) + eps; D = np.exp(logD)
-            inst = need(D[0], g) * (1 + safety); pipe = np.zeros(MONTHS + L + 1); lev, tr = logD[0], mu; o_ = []
+            inst = need(D[0], 0.0) * (1 + safety); pipe = np.zeros(MONTHS + L + 1); lev, tr = logD[0], mu; o_ = []
             for m in range(MONTHS):
                 inst += pipe[m]
                 if m > 0: l0 = lev; lev = alpha * logD[m] + (1 - alpha) * (lev + tr); tr = beta * (lev - l0) + (1 - beta) * tr

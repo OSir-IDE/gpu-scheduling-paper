@@ -30,7 +30,7 @@ def cum_orders(G, L, gamma, seed=0):
     for p in range(PATHS):
         eps = rng.normal(0, SIGMA, MONTHS + L + 1)
         logD = np.cumsum(np.r_[0.0, np.full(MONTHS + L, mu)]) + eps; D = np.exp(logD)
-        installed = need(D[0], gamma) * (1 + SAFETY); pipeline = np.zeros(MONTHS + L + 1)
+        installed = need(D[0], 0.0) * (1 + SAFETY); pipeline = np.zeros(MONTHS + L + 1)   # software arrives on the baseline fleet already installed
         lev, tr = logD[0], mu; orders = []
         for m in range(MONTHS):
             installed += pipeline[m]
@@ -66,13 +66,16 @@ for G in (3, 10):
                                  deferral_months=round(deferral(cum_orders(G, L, g), ref12), 1) if g > 0 else 0.0,
                                  formula_months=round(12 * np.log(1 / (1 - g)) / (b * np.log(G)), 1)))
 df = pd.DataFrame(rows); df.to_csv(os.path.join(R, "ext_deferral_pooling.csv"), index=False)
-p6 = pd.read_csv(os.path.join(R, "ext_pool3_hourly.csv")); r6 = []
+p6 = pd.read_csv(os.path.join(R, "ext_pool3_hourly.csv")).assign(demand=1.0)
+dm = os.path.join(R, "ext_pool3_demand.csv")                   # P.7: the same test at 1.5x and 2x demand
+if os.path.exists(dm): p6 = pd.concat([p6, pd.read_csv(dm).query("demand > 1")], ignore_index=True)
+r6 = []
 for G in (3, 10):
     for L in (3, 6):
         base = cum_orders(G, L, 0.0); ref12 = base[11]
         for _, r in p6.iterrows():
             g = max(0.0, float(r.saving))
-            r6.append(dict(G=G, lead_time_months=L, variant=r.variant, dt_min=r.dt_min, gamma=g,
+            r6.append(dict(G=G, lead_time_months=L, variant=r.variant, dt_min=r.dt_min, demand=r.demand, gamma=g,
                            deferral_months=round(deferral(cum_orders(G, L, g), ref12), 1) if g > 0 else 0.0))
 pd.DataFrame(r6).to_csv(os.path.join(R, "ext_deferral_p6.csv"), index=False); print(pd.DataFrame(r6).to_string(index=False))
 print(f"b = {b:.3f}"); print(df.to_string(index=False))
@@ -92,6 +95,6 @@ for ax, G in zip(axes, (3, 10)):
     ax.set_xlabel("Number of models pooled"); ax.spines[["top", "right"]].set_visible(False); ax.grid(axis="y", color="#e5e7eb", lw=.6)
 axes[0].set_ylabel("GPU purchases deferred (months)")
 fig.legend(*axes[0].get_legend_handles_labels(), frameon=False, fontsize=7.5, loc="lower center", ncol=2)
-fig.suptitle("Without shared replicas, pooling defers purchases by about a month at most (3-month lead time)", fontsize=9.5, x=0.01, ha="left")
+fig.suptitle("Without shared replicas, pooling defers purchases by under 1.5 months (3-month lead time)", fontsize=9.5, x=0.01, ha="left")
 fig.tight_layout(rect=(0, 0.13, 1, 0.94)); fig.savefig(os.path.join(R, "fig18_deferral_pooling.png"), dpi=200)
 print("written fig18_deferral_pooling.png")
