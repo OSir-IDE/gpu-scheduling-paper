@@ -65,7 +65,7 @@ for G in (3, 10):
             idx = np.searchsorted(cum, ref12); m_reach = idx + (ref12 - cum[idx - 1]) / (cum[idx] - cum[idx - 1]) if 0 < idx < MONTHS else np.nan
             formula = 12 * np.log(1 / (1 - gamma)) / (b * np.log(G)) if gamma else 0.0
             rows.append(dict(G=G, lead_time_months=L, gamma=gamma, gpus_bought_24m=round(float(cum[-1]), 0),
-                             deferral_months=round(float(m_reach - 11), 1) if gamma else 0.0, formula_deferral_months=round(formula, 1),
+                             deferral_months=round(float(m_reach - 12), 1) if gamma else 0.0, formula_deferral_months=round(formula, 1),
                              months_short=round(float(np.mean([r["short"] for r in res])), 2), idle_share=round(float(np.mean([r["idle"] for r in res])), 3),
                              bullwhip=round(float(np.median([r["bullwhip"] for r in res])), 2)))
             curves[(G, L, gamma)] = cum

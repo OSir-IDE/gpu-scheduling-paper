@@ -28,7 +28,7 @@ def deferral(G, L, gamma, b=B0, sigma=0.10, safety=0.10, alpha=0.5, beta=0.3, se
             cs.append(np.cumsum(o_))
         return np.mean(cs, axis=0)
     base, c = cum(0.0), cum(gamma); ref = base[11]; i = np.searchsorted(c, ref)
-    return float(i + (ref - c[i - 1]) / (c[i] - c[i - 1]) - 11) if 0 < i < MONTHS else np.nan
+    return float(i + (ref - c[i - 1]) / (c[i] - c[i - 1]) - 12) if 0 < i < MONTHS else np.nan
 
 
 VARS = {"b (capacity curve)": ("b", [0.75, B0, 1.0]), "sigma (demand noise)": ("sigma", [0.05, 0.10, 0.20]),

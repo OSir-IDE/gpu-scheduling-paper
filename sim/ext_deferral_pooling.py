@@ -45,7 +45,7 @@ def cum_orders(G, L, gamma, seed=0):
 def deferral(cum, ref12):
     idx = np.searchsorted(cum, ref12)
     if not 0 < idx < MONTHS: return np.nan
-    return float(idx + (ref12 - cum[idx - 1]) / (cum[idx] - cum[idx - 1]) - 11)
+    return float(idx + (ref12 - cum[idx - 1]) / (cum[idx] - cum[idx - 1]) - 12)   # cum[k] is month k+1
 
 
 mm = pd.read_csv(os.path.join(R, "ext_many_models_short.csv"))
@@ -82,7 +82,7 @@ for ax, G in zip(axes, (3, 10)):
     d = df[(df.G == G) & (df.lead_time_months == 3)]
     k = lambda s_: d[d.gamma_kind.str.startswith(s_)]
     ax.fill_between(k("statistical").n_models, k("statistical").deferral_months, k("full").deferral_months, color="#9ca3af", alpha=.18)
-    ax.plot(k("full").n_models, k("full").deferral_months, "--", color="#6b7280", marker="o", lw=1.4, label="Idealised shared cluster (upper bound)")
+    ax.plot(k("full").n_models, k("full").deferral_months, "--", color="#6b7280", marker="o", lw=1.4, label="Idealised shared cluster")
     ax.plot(k("statistical").n_models, k("statistical").deferral_months, ":", color="#6b7280", marker="s", lw=1.4, label="Peaks not coinciding only")
     ax.fill_between(k("no shared replica, sized").n_models, k("no shared replica, sized").deferral_months, k("no shared replica, 8").deferral_months, color="#059669", alpha=.25)
     ax.plot(k("no shared replica, 8").n_models, k("no shared replica, 8").deferral_months, "-", color="#059669", marker="o", lw=2, label="GPUs reassigned every 5 min, 8-GPU replicas")
@@ -92,6 +92,6 @@ for ax, G in zip(axes, (3, 10)):
     ax.set_xlabel("Number of models pooled"); ax.spines[["top", "right"]].set_visible(False); ax.grid(axis="y", color="#e5e7eb", lw=.6)
 axes[0].set_ylabel("GPU purchases deferred (months)")
 fig.legend(*axes[0].get_legend_handles_labels(), frameon=False, fontsize=7.5, loc="lower center", ncol=2)
-fig.suptitle("Without shared replicas, pooling defers purchases by two months at most (3-month lead time)", fontsize=9.5, x=0.01, ha="left")
+fig.suptitle("Without shared replicas, pooling defers purchases by about a month at most (3-month lead time)", fontsize=9.5, x=0.01, ha="left")
 fig.tight_layout(rect=(0, 0.13, 1, 0.94)); fig.savefig(os.path.join(R, "fig18_deferral_pooling.png"), dpi=200)
 print("written fig18_deferral_pooling.png")

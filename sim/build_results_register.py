@@ -230,7 +230,7 @@ add("R.1", "H1b, H2", "Own or rent: share of the peak fleet worth owning when th
 
 sp = rd("sensitivity_planning.csv"); sr = rd("sensitivity_rent.csv")
 add("G.4", "H2", "Sensitivity of the pooling deferral (γ 15–23%, 3 models) to planning assumptions, one varied at a time",
-    f"{sp.deferral_min.min():.1f}–{sp.deferral_max.max():.1f} months across all variations (baseline 1.8–4.0); "
+    f"{sp.deferral_min.min():.1f}–{sp.deferral_max.max():.1f} months across all variations (baseline {gr.deferral_months.min():.1f}–{gr.deferral_months.max():.1f}, G.1); "
     + "; ".join(f"{a}: {g.deferral_min.min():.1f}–{g.deferral_max.max():.1f}" for a, g in sp.groupby("assumption", sort=False)),
     "Capacity exponent 0.75–1.0; demand noise σ 0.05–0.20; safety margin 0–20%; Holt α 0.3–0.7; growth 3× and 10×; lead time 3 and 6 months",
     "sensitivity_planning.csv", "–", "sensitivity_planning.py")
