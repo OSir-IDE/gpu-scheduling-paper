@@ -1,10 +1,34 @@
-# Can LLM inference optimization defer AI-chip purchases? — Group 7
+# Can LLM inference optimization defer AI-chip purchases?
 
-Trace-driven simulation and planning models behind the Group 7 paper for *International Operations and Global
-Supply Chain*. The research question (as approved): *To what extent can software-based improvements in LLM inference
-increase effective data-center capacity and delay GPU investment, and when might demand growth offset those savings?*
+A trace-driven simulation of an LLM serving cluster (8×H100 replicas, GPU timings from Microsoft's Vidur profiles),
+replayed on real inference traffic from the Harvard/Chutes 2026 trace and validated on BurstGPT, Azure 2023 and
+Alibaba MaaS traces. It asks how much software (queue scheduling, autoscaling, pooling models on shared GPUs) raises
+the effective capacity of a data center, and whether that is enough to delay buying new GPUs when demand grows
+3–10× a year.
 
-**Quote numbers only from [`RESULTS_REGISTER.md`](RESULTS_REGISTER.md)**, which is generated from the result files.
+<p align="center">
+  <img src="risultati/fig20_framework.png" width="720" alt="Framework: which software lever pays off depending on demand variability and whether capacity can be shared">
+</p>
+
+## Key findings
+
+- **Queue order saves no GPUs.** First-come-first-served, shortest-prompt-first and a clairvoyant scheduler need the
+  same minimum fleet (40 GPUs at today's demand, 72 at 2×).
+- **Autoscaling cuts GPU-hours, not the GPUs you must own.** Across 12 days and settings the realistic autoscaler
+  saves a median 9.9% of GPU-hours (bootstrap 95% CI −12% to 16%), up to 40% with 10 s start-up, while the peak fleet
+  rises from 40 to 128 GPUs.
+- **Pooling models on shared GPUs is the lever that lowers peak capacity**: 23% fewer GPUs for three models, up to
+  64% for 30 models, but only 0–13% when each replica must still serve a single model.
+- **Purchases are deferred, not avoided.** With 3–10× yearly growth the gains buy roughly 1–4 months, against
+  12–18 month chip lead times. Owning 40–60% of the peak and renting the rest lowers cost by 11–31%.
+
+Every number above comes from [`RESULTS_REGISTER.md`](RESULTS_REGISTER.md), generated from the result files, with its
+conditions, figure and script. All results are simulated, not measured on a real cluster.
+
+**Built with:** Python (NumPy, pandas, matplotlib), a discrete-event simulator of continuous-batching LLM serving,
+Holt forecasting, newsvendor and queueing models (M/G/1, square-root staffing), bootstrap intervals, unit tests.
+
+*Group project (Group 7) for the course International Operations and Global Supply Chain, LUISS Guido Carli, 2026.*
 
 ## What is in this folder
 
