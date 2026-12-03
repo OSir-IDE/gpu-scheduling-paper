@@ -1,0 +1,5 @@
+scenario,policy,swap_s,gpus
+busiest hours coinciding,shared,0.0,88
+peaks as observed,shared,0.0,80
+peaks as observed,tre,1.3,104
+peaks as observed,tre_cautious,1.3,112

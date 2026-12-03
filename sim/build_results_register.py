@@ -229,6 +229,17 @@ add("P.7", "H1b, H2", "Does the pooling gain without shared replicas hold as dem
     f"8-GPU replicas: {fm7('8gpu')}. Replicas sized per model: {fm7('sized')}",
     "Three model days of P.1; minimum replicas recomputed at each demand level; the gain moves with replica rounding but shows no downward trend",
     "ext_pool3_demand.csv", "–", "run_pool3_hourly.py demand")
+tr = rd("ext_tre_runs.csv"); tb = tr.groupby(["scenario", "policy", "swap_s"]).apply(lambda g: g[g.passes].gpus.min() if g.passes.any() else None)
+def ftr(sc):
+    out = [f"shared cluster {tb[(sc, 'shared', 0.0)]:.0f}"]
+    for pol, lab in (("tre", "TRE-style"), ("tre_cautious", "cautious")):
+        for sw in (1.3, 60.0):
+            v = tb[(sc, pol, sw)]; out.append(f"{lab} swap {sw:g} s " + (f"{v:.0f}" if v == v and v is not None else f"none up to {tr.gpus.max()}"))
+    return ", ".join(out)
+add("T.1", "H1b", "Cross-model rebalancing in the style of TRE (Zhang et al., 2026): one model per replica, one whole replica moved every 5 s to the model closest to missing its target; fewest GPUs at which every model meets it",
+    f"Dedicated clusters 104 GPUs. Peaks as observed: {ftr('peaks as observed')}. Busiest hours coinciding: {ftr('busiest hours coinciding')}",
+    "Three model days of P.1; our reimplementation of the controller, not TRE's code; need = recent work plus backlog over a target load per replica (0.4–0.6), rescue when a request waits > 1 s; 680–1,660 moves a day (cautious: 76–455); no setting needs fewer GPUs than dedicated clusters",
+    "ext_tre.csv, ext_tre_runs.csv", "–", "run_ext_tre.py")
 
 sq = rd("sqrt_staffing_rules.csv").iloc[0]
 add("S.1", "Method, H1b", "Square-root safety-staffing rule from call centres (n = R + β√R) vs simulator, pooled fleets of 10–30 models",
